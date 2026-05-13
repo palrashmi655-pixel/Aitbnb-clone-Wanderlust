@@ -1,0 +1,156 @@
+<% layout('layouts/boilerplate') %>
+<body>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h2><b>Edit Listing</b></h2>
+            <form action="/listings/<%= listing._id %>?_method=PUT" 
+                method="POST" 
+                class="fillup needs-validation" 
+                enctype="multipart/form-data" 
+                novalidate>
+                <div class="mb-3">
+                    <label for="title" 
+                        class="form-label">
+                        Title:
+                    </label>
+                    <input type="text" 
+                        name="title" 
+                        value="<%= listing.title %>" 
+                        class="form-control" 
+                        required>
+                    <div class="invalid-feedback">
+                        Please provide a title for the listing.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="description" 
+                        class="form-label">
+                        Description:
+                    </label>
+                    <textarea name="description" 
+                        class="form-control" 
+                        required>
+                        <%= listing.description %>
+                    </textarea>
+                    <div class="invalid-feedback">
+                        Please provide a description for the listing.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="listing-image" 
+                        class="form-label">
+                        Current Image:
+                    </label>
+                    <img src="<%= originalImageUrl %>" 
+                        alt="Current Listing Image" 
+                        class="img-thumbnail mb-2" 
+                        style="max-width: 300px;">
+                </div>
+                <div class="mb-3">
+                    <label for="listing-image" 
+                        class="form-label">
+                        Upload New Image (optional):
+                    </label>
+                    <input type="file" 
+                        name="listing[image]" 
+                        id="listing-image" 
+                        class="form-control">
+                    <small class="text-muted">
+                        Current image: <%= listing.image.filename %>
+                    </small>
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" 
+                            class="form-label">
+                            Price:
+                        </label>
+                        <input type="number" 
+                            name="price" 
+                            value="<%= listing.price %>" 
+                            class="form-control" 
+                            required>
+                        <div class="invalid-feedback">
+                            Please provide a price for the listing.
+                        </div>
+                    </div>
+                    <div class="mb-3 col-md-8">
+                        <label for="location" 
+                            class="form-label">
+                            Location:
+                        </label>
+                        <input type="text" 
+                            name="location" 
+                            value="<%= listing.location %>" 
+                            class="form-control" 
+                            required>
+                        <div class="invalid-feedback">
+                            Please provide a location for the listing.
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold fs-5 mb-3">
+                        Select Categories
+                    </label>
+                    <div class="row">
+                        <% const allCategories = [
+                            { name: "Trending", icon: "fa-fire" },
+                            { name: "Rooms", icon: "fa-bed" },
+                            { name: "Iconic Cities", icon: "fa-city" },
+                            { name: "Mountains", icon: "fa-mountain" },
+                            { name: "Castles", icon: "fa-fort-awesome" },
+                            { name: "Amazing Pools", icon: "fa-water-ladder" },
+                            { name: "Camping", icon: "fa-campground" },
+                            { name: "Farms", icon: "fa-tractor" },
+                            { name: "Arctic", icon: "fa-snowflake" },
+                            { name: "Domes", icon: "fa-igloo" },
+                            { name: "Boating Areas", icon: "fa-ship" }
+                        ]; %>
+                        <% allCategories.forEach(category => { %>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="<%= category.name %>"
+                                        id="<%= category.name %>"
+                                        <%= listing.categories.includes(category.name)
+                                            ? "checked"
+                                            : "" %>
+                                    >
+                                    <label
+                                        class="form-check-label"
+                                        for="<%= category.name %>"
+                                    >
+                                        <i class="fa-solid <%= category.icon %> me-2"></i>
+                                        <%= category.name %>
+                                    </label>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="country" 
+                        class="form-label">
+                        Country:
+                    </label>
+                    <input type="text" 
+                        name="country" 
+                        value="<%= listing.country %>" 
+                        class="form-control" 
+                        required>
+                    <div class="invalid-feedback">
+                        Please provide a country for the listing.
+                    </div>
+                </div>
+                <br> 
+                <button type="submit" class="btn btn-dark">Update Listing</button>
+                <br>
+                <a href="/listings/<%= listing._id %>">&#8656; Back to the Listing</a>
+            </form>
+        </div>
+    </div>
+</body>

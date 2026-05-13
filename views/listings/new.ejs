@@ -1,0 +1,262 @@
+<% layout('layouts/boilerplate') %>
+<body>
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h2><b>Create New Listing</b></h2>
+            <form action="/listings" method="POST" 
+                class="fillup needs-validation" 
+                enctype="multipart/form-data",
+                novalidate>
+                <div class="mb-3">
+                    <label for="title" 
+                        class="form-label">
+                        Title:
+                    </label>
+                    <input type="text" 
+                        name="title" 
+                        placeholder="give a catchy title" 
+                        class="form-control" 
+                        required>
+                    <div class="invalid-feedback">
+                        Please provide a title for the listing.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="description" 
+                        class="form-label">
+                        Description:
+                    </label>
+                    <textarea name="description" 
+                        placeholder="Description" 
+                        class="form-control" 
+                        required>
+                    </textarea>
+                    <div class="invalid-feedback">
+                        Please provide a description for the listing.
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="listing-image" 
+                        class="form-label">
+                        Upload Image:
+                    </label>
+                    <input type="file" 
+                        name="listing[image]" 
+                        id="listing-image"
+                        class="form-control">
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" 
+                            class="form-label">
+                            Price:
+                        </label>
+                        <input name="price" 
+                            placeholder="eg: 1000" 
+                            class="form-control" 
+                            required>
+                        <div class="invalid-feedback">
+                            Please provide a price for the listing.
+                        </div>
+                    </div>
+                    <div class="mb-3 col-md-8">
+                        <label for="location" 
+                            class="form-label">
+                            Location:</label>
+                        <input type="text" 
+                            name="location" 
+                            placeholder="eg: New York, NY" 
+                            class="form-control" 
+                            required>
+                        <div class="invalid-feedback">
+                            Please provide a location for the listing.
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-4">           
+                        <label class="form-label fw-bold fs-5 mb-3">
+                            Select Categories
+                        </label>
+                        <div class="row">
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Trending"
+                                        id="trending">
+                                    <label class="form-check-label"
+                                        for="trending">
+                                        <i class="fa-solid fa-fire me-2"></i>
+                                        Trending
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Rooms"
+                                        id="rooms">
+                                    <label class="form-check-label"
+                                        for="rooms">
+                                        <i class="fa-solid fa-bed me-2"></i>
+                                        Rooms
+                                    </label>                                
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">                                
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Iconic Cities"
+                                        id="cities">                                
+                                    <label class="form-check-label"
+                                        for="cities">                                
+                                        <i class="fa-solid fa-city me-2"></i>
+                                        Iconic Cities
+                                    </label>                               
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Mountains"
+                                        id="mountains">                                
+                                    <label class="form-check-label"
+                                        for="mountains">                                
+                                        <i class="fa-solid fa-mountain me-2"></i>
+                                        Mountains
+                                    </label>                                
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">                                
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Castles"
+                                        id="castles">                                
+                                    <label class="form-check-label"
+                                        for="castles">                               
+                                        <i class="fa-brands fa-fort-awesome me-2"></i>
+                                        Castles
+                                    </label>                                
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">                                
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Amazing Pools"
+                                        id="pools">                                
+                                    <label class="form-check-label"
+                                        for="pools">
+                                        <i class="fa-solid fa-person-swimming me-2"></i>
+                                        Amazing Pools
+                                    </label>                               
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">                                
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Camping"
+                                        id="camping">                               
+                                    <label class="form-check-label"
+                                        for="camping">                                
+                                        <i class="fa-solid fa-campground me-2"></i>
+                                        Camping
+                                    </label>                                
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">                                
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Farms"
+                                        id="farms">                               
+                                    <label class="form-check-label"
+                                        for="farms">                               
+                                        <i class="fa-solid fa-seedling me-2"></i>
+                                        Farms
+                                    </label>                                
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box"> 
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Arctic"
+                                        id="arctic">
+                                    <label class="form-check-label"
+                                        for="arctic">
+                                        <i class="fa-regular fa-snowflake me-2"></i>
+                                        Arctic
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Domes"
+                                        id="domes">
+                                    <label class="form-check-label"
+                                        for="domes">
+                                        <i class="fa-solid fa-igloo me-2"></i>
+                                        Domes
+                                    </label>                               
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-6 mb-3">
+                                <div class="form-check category-box">
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="categories"
+                                        value="Boating Areas"
+                                        id="boating">                               
+                                    <label class="form-check-label"
+                                        for="boating">                              
+                                        <i class="fa-solid fa-sailboat me-2"></i>
+                                        Boating Areas
+                                    </label>                               
+                                </div>
+                            </div>                    
+                        </div>
+                    </div>
+                <div class="mb-3">
+                    <label for="country" 
+                        class="form-label">
+                        Country:
+                    </label>
+                    <input type="text" 
+                        name="country" 
+                        placeholder="eg: United States, India" 
+                        class="form-control" 
+                        required>
+                    <div class="invalid-feedback">
+                        Please provide a country for the listing.
+                    </div>
+                </div>
+                <br> 
+                <button type="submit" 
+                    class="btn btn-dark">
+                    Create Listing
+                </button>
+                <br>
+                <a href="/listings">&#8656; Back to All Listings</a>
+            </form>
+        </div>
+    </div>
+</body>
+
